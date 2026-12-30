@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PitchSketch · Football tactics</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#cbfa8e"/>
+      <g stroke="#14382f" stroke-width="2"><rect x="6" y="9" width="24" height="18" rx="1"/>
+      <circle cx="18" cy="18" r="4"/><path d="M18 9v18"/></g>
+    </svg>PitchSketch</h1>
+    <button id="export">Save PNG ↓</button>
+  </header>
+  <main>
+    <section>
+      <div class="toolbar">
+        <div class="tools" role="group" aria-label="Drawing tool">
+          <button data-tool="move" aria-pressed="true">Move</button>
+          <button data-tool="pass" aria-pressed="false">Pass</button>
+          <button data-tool="run" aria-pressed="false">Run</button>
+        </div>
+        <div><button id="undo" title="Ctrl + Z">↶ Undo</button>
+          <button id="redo" title="Ctrl + Y">↷ Redo</button></div>
+      </div>
+      <canvas id="pitch" width="2100" height="1360" aria-label="Tactics board with home team on the left and away team on the right">
+        Use a canvas-capable browser to move players and draw tactical arrows.
+      </canvas>
+      <p id="tip">Drag a numbered player or the ball to reposition it.</p>
+    </section>
+    <aside>
+      <h2>Match setup</h2>
+      <label for="home"><i></i> Home team</label><select id="home"></select>
+      <label for="away"><i class="away"></i> Away team</label><select id="away"></select>
+      <label class="toggle"><input type="checkbox" id="showAway" checked> Show opposition</label>
+      <hr>
+      <p><b>→</b> Pass &nbsp; <b class="run">⇢</b> Run</p>
+      <button id="clear">Clear arrows</button>
+      <button id="reset">Reset board</button>
+      <p id="status" role="status"></p>
+    </aside>
+  </main>
+</body>
+</html>
