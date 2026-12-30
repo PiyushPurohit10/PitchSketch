@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0d1c19;color:#f0f6ef;font:15px/1.5 system-ui,sans-serif;--lime:#cbfa8e;--line:#334a41}
+body{width:min(94%,1370px);margin:auto}
+header,main,.toolbar,.toolbar>div,h1,label{display:flex;align-items:center;gap:10px}
+header,.toolbar{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+h1,h2{margin:0;letter-spacing:-1px}
+h1{font-size:25px}
+h2{font-size:22px}
+button,select{border:1px solid var(--line);border-radius:9px;background:#1b302a;color:#f0f6ef;font:inherit;padding:10px 15px;cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--lime)}
+button:focus-visible,select:focus-visible{outline:3px solid #ffc376}
+button:disabled,select:disabled{opacity:.43;cursor:default}
+#export,[aria-pressed=true]{background:var(--lime);color:#10251e}
+main{align-items:flex-start;gap:26px;margin-bottom:28px}
+section{flex:1;min-width:0}
+.toolbar{margin:0 0 18px;flex-wrap:wrap}
+canvas{background:#176047;border-radius:11px;display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none;box-shadow:0 15px 50px #0002}
+aside{width:253px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#142722}
+label{margin:18px 0 8px}
+i{height:11px;width:11px;border-radius:100%;background:var(--lime)}
+i.away{background:#ff866f}
+aside select,aside button{width:100%}
+aside button{margin-bottom:10px}
+input{accent-color:var(--lime);width:18px;height:18px;margin:0}
+p{color:#afc5bc}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+b{font-size:21px;color:white}
+.run{color:#ffd265}
+#status{font-size:13px;margin:6px 0;text-align:center}
+#tip{text-align:center}
+@media(max-width:900px){
+  main{display:block}
+  aside{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+  aside>*{margin:0!important}
+  h2,#status{grid-column:1/-1}
+  hr{display:none}
+  .toggle,p{font-size:13px}
+}
+@media(max-width:560px){
+  body{width:95%}
+  h1{font-size:20px}
+  header{margin-bottom:16px;padding:14px 0}
+  button,select{font-size:13px;padding:10px}
+  .toolbar>div{gap:5px;flex:1}
+  .toolbar button{flex:1;white-space:nowrap}
+  aside{padding:14px}
+}
