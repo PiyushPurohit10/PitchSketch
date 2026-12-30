@@ -11,7 +11,7 @@ export function lineup(formation, away = false) {
   const lines = [1, ...formation.split('-').map(Number)]
   const team = []
   for (const [i, count] of lines.entries()) {
-    const x = 47 + i * 402 / (lines.length - 1)
+    const x = Math.round(47 + i * 402 / (lines.length - 1))
     for (let j = 0; j < count; j++) {
       const y = height * (j + 0.5) / count
       team.push({ ...place(away ? width - x : x, y), number: team.length + 1, away })
